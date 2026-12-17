@@ -25,6 +25,7 @@ spec:
       containers:
         - image: "{{ .Values.webapp.images.nginx }}:{{ .Values.webapp.tag }}"
           name: nginx
+          command: ["nginx", "-g", "daemon off;"]
           resources:
             requests:
               cpu: "4"  # Example: request 250 milliCPU
@@ -37,10 +38,18 @@ spec:
             - mountPath: /var/www
               readOnly: true
               name: waf-dir
-
-
-      restartPolicy: Always
+            - mountPath: /etc/nginx/certs
+              readOnly: true
+              name: tls
       volumes:
         - name: waf-dir
           persistentVolumeClaim:
             claimName: waf-dir
+        - name: tls
+          secret:
+            secretName: {{ .Values.webapp.tls.secretName }}
+            items:
+              - key: tls.crt
+                path: ckan-local.crt
+              - key: tls.key
+                path: ckan-local.key

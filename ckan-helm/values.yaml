@@ -8,7 +8,7 @@ webapp:
     secretName: incommon-cert-sage-ckanprod
   container:
     image: nginx
-    port: 443
+    port: 8443
   externalSecret:
     secretPath: "sage/sage-ckan/ckanprod"
   images:
