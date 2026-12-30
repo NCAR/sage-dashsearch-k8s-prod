@@ -17,3 +17,4 @@ webapp:
     nginx: ghcr.io/ncar/sageprod-dashsearch-nginx
     ckan: ghcr.io/ncar/sageprod-dashsearch-ckan
   tag: 2026-12-09.23.53
+  nginxTag: 2026-12-30.20.12
